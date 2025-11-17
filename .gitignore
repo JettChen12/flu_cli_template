@@ -32,6 +32,9 @@ migrate_working_dir/
 .pub/
 /build/
 
+# Local debugging file (use pubspec.yaml.template for generation)
+pubspec.yaml
+
 # Symbolication related
 app.*.symbols
 
