@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 {{#if_riverpod}}
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 {{/if_riverpod}}
+{{#if_core_embedded}}
+import 'flu_core/flu_core.dart';
+{{else}}
 import 'package:flu_core/flu_core.dart';
+{{/if_core_embedded}}
 import 'app.dart';
 
 /// 应用入口：初始化状态管理器并启动应用
