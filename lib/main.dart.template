@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-{{#if_state_manager_custom}}
-import 'core/state/state_manager_factory.dart';
-{{/if_state_manager_custom}}
 {{#if_riverpod}}
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 {{/if_riverpod}}
