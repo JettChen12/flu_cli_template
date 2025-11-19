@@ -30,7 +30,8 @@ class StatusViewsTheme extends ThemeExtension<StatusViewsTheme> {
       loadingBuilder: loadingBuilder ?? this.loadingBuilder,
       errorBuilder: errorBuilder ?? this.errorBuilder,
       emptyBuilder: emptyBuilder ?? this.emptyBuilder,
-      refreshIndicatorColor: refreshIndicatorColor ?? this.refreshIndicatorColor,
+      refreshIndicatorColor:
+          refreshIndicatorColor ?? this.refreshIndicatorColor,
       loadMoreBuilder: loadMoreBuilder ?? this.loadMoreBuilder,
     );
   }

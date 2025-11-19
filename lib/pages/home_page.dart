@@ -5,8 +5,6 @@ import '../widgets/counter_display_widget.dart';
 
 class HomePage extends BasePage<HomeViewModel> {
   const HomePage({super.key});
-  @override
-  HomeViewModel createViewModel() => HomeViewModel();
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -15,7 +13,8 @@ class HomePage extends BasePage<HomeViewModel> {
 class _HomePageState extends BasePageState<HomeViewModel, HomePage> {
   @override
   String get title => '首页';
-
+  @override
+  HomeViewModel createViewModel() => HomeViewModel();
   @override
   Widget buildContent(BuildContext context) {
     return Center(

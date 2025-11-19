@@ -80,7 +80,7 @@ abstract class BaseListViewModel<T> extends BaseViewModel {
       loadMoreError = e;
     } finally {
       isLoadingMore = false;
-      notifyListeners();
+      notifyDataChange();
     }
   }
 
@@ -101,6 +101,14 @@ abstract class BaseListViewModel<T> extends BaseViewModel {
     hasMore = data.length >= pageSize;
     loadMoreFailed = false;
     loadMoreError = null;
+  }
+
+  /// 清空列表
+  void clearItems() {
+    items.clear();
+    page = 1;
+    hasMore = true;
+    notifyListeners();
   }
 
   /// 数据操作：添加（函数级注释）
