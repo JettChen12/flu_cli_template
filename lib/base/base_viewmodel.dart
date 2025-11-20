@@ -46,6 +46,11 @@ class BaseViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
+  void notifyListeners() {
+    super.notifyListeners();
+  }
+
   /// 通知数据变化（函数级注释）
   ///
   /// - 仅用于局部刷新，避免整页重建
@@ -60,7 +65,7 @@ class BaseViewModel extends ChangeNotifier {
   }
 
   /// 刷新钩子（函数级注释）
-  Future<void> refresh() async {
+  Future<void> refreshData() async {
     // 子类可以重写此方法实现刷新逻辑
   }
 

@@ -34,6 +34,24 @@ import 'theme/status_views_theme.dart';
 abstract class BasePage<VM extends BaseViewModel> extends StatefulWidget {
   const BasePage({super.key});
 
+  /// 是否显示 AppBar（默认 true）
+  bool get showAppBar => true;
+
+  /// AppBar 标题（默认空串）
+  String get title => '';
+
+  /// AppBar 操作按钮（默认 null）
+  List<Widget>? get actions => null;
+
+  /// 是否显示返回按钮（默认自动判断）
+  bool? get showBackButton => null;
+
+  /// 背景颜色（默认 null）
+  Color? get backgroundColor => null;
+
+  /// 是否启用 SafeArea（默认 true）
+  bool get useSafeArea => true;
+
   @override
   State<BasePage<VM>> createState();
 }
@@ -54,23 +72,23 @@ abstract class BasePageState<VM extends BaseViewModel, T extends BasePage<VM>>
 
   // ==================== 可选重写的方法 ====================
 
-  /// 是否显示 AppBar（默认 true）
-  bool get showAppBar => true;
+  /// 是否显示 AppBar（透传自 Widget 层）
+  bool get showAppBar => widget.showAppBar;
 
-  /// AppBar 标题
-  String get title => '';
+  /// AppBar 标题（透传自 Widget 层）
+  String get title => widget.title;
 
-  /// AppBar 操作按钮
-  List<Widget>? get actions => null;
+  /// AppBar 操作按钮（透传自 Widget 层）
+  List<Widget>? get actions => widget.actions;
 
-  /// 是否显示返回按钮（默认自动判断）
-  bool? get showBackButton => null;
+  /// 是否显示返回按钮（透传自 Widget 层）
+  bool? get showBackButton => widget.showBackButton;
 
-  /// 背景颜色
-  Color? get backgroundColor => null;
+  /// 背景颜色（透传自 Widget 层）
+  Color? get backgroundColor => widget.backgroundColor;
 
-  /// 是否安全区域（默认 true）
-  bool get useSafeArea => true;
+  /// 是否安全区域（透传自 Widget 层）
+  bool get useSafeArea => widget.useSafeArea;
 
   // ==================== 生命周期 ====================
 
@@ -177,7 +195,7 @@ abstract class BasePageState<VM extends BaseViewModel, T extends BasePage<VM>>
           ),
           const SizedBox(height: 24),
           ElevatedButton.icon(
-            onPressed: viewModel.refresh,
+            onPressed: viewModel.refreshData,
             icon: const Icon(Icons.refresh),
             label: const Text('重试'),
           ),

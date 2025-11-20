@@ -18,6 +18,7 @@ abstract class BaseListViewModel<T> extends BaseViewModel {
   /// 初始化加载（函数级注释）
   @override
   Future<void> onInit() async {
+    super.onInit();
     await loadData();
   }
 
@@ -40,7 +41,7 @@ abstract class BaseListViewModel<T> extends BaseViewModel {
 
   /// 下拉刷新（函数级注释）
   @override
-  Future<void> refresh() async {
+  Future<void> refreshData() async {
     if (isRefreshing) return;
     setRefreshing(true);
     final old = state;
