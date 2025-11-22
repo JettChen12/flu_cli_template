@@ -17,8 +17,10 @@ class LiteUserListVM extends BaseListViewModel<LiteUser> {
   ///
   /// [page] 当前页码，从 1 开始；返回固定数量的模拟数据
   @override
-  Future<List<LiteUser>> fetchPage(
-      {required int page, required int pageSize}) async {
+  Future<List<LiteUser>> fetchPage({
+    required int page,
+    required int pageSize,
+  }) async {
     await Future<void>.delayed(const Duration(milliseconds: 500));
     const int maxPage = 3;
     if (page > maxPage) return const [];
