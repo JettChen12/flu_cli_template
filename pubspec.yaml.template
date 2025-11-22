@@ -1,5 +1,5 @@
 name: {{projectName}}
-description: 'Flutter 应用 - {{templateName}} 模板'
+description: 'Flutter 应用 - Lite 模板'
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -10,8 +10,6 @@ dependencies:
     flutter:
         sdk: flutter
     cupertino_icons: ^1.0.8
-    {{{flu_core_dependency}}}
-    {{{state_manager_dependency}}}
 
 dev_dependencies:
     flutter_test:

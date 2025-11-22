@@ -30,15 +30,8 @@ flutter run
 git clone https://gitee.com/flu-org/template-lite.git my_app
 cd my_app
 
-# 初始化（创建 pubspec.yaml）
-./init.sh
-
-# 或手动初始化
-cp pubspec.yaml.template pubspec.yaml
-sed -i '' 's/{{projectName}}/my_app/g' pubspec.yaml
+# 安装依赖并运行（无需 init.sh）
 flutter pub get
-
-# 运行
 flutter run
 ```
 
