@@ -1,6 +1,6 @@
 import 'base_viewmodel.dart';
 
-/// 列表基础 ViewModel（轻量版，命名与 flu-core 对齐）
+/// 列表基础 ViewModel（轻量版）
 ///
 /// - 提供分页/刷新/加载更多的最小实现
 abstract class BaseListViewModel<T> extends BaseViewModel {

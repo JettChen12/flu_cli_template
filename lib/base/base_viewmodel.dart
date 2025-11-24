@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// 页面状态（与 flu-core 保持一致）
+/// 页面状态定义
 enum ViewState { idle, loading, success, error }
 
 class BaseViewModel extends ChangeNotifier {

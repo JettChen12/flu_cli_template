@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// 状态占位页全局配置（函数级注释）
 ///
-/// - 与 flu-core 保持一致的 ThemeExtension，用于统一 Loading/Error/Empty/LoadMore 视图
+/// - 统一的 ThemeExtension，用于 Loading/Error/Empty/LoadMore 视图
 class StatusViewsTheme extends ThemeExtension<StatusViewsTheme> {
   final Widget Function(BuildContext ctx)? loadingBuilder;
   final Widget Function(BuildContext ctx, String? msg)? errorBuilder;
