@@ -6,22 +6,26 @@ import '../viewmodels/index.dart';
 class LiteUserListPage extends BaseListPage<LiteUser, LiteUserListVM> {
   const LiteUserListPage({super.key});
 
-  /// 创建 VM（函数级注释）
   @override
-  LiteUserListVM createListViewModel() => LiteUserListVM();
+  State<LiteUserListPage> createState() => _LiteUserListPageState();
+}
 
-  /// 页面标题（函数级注释）
+class _LiteUserListPageState
+    extends BaseListPageState<LiteUser, LiteUserListVM, LiteUserListPage> {
+  // ==================== UI 配置 ====================
   @override
   String get title => '用户列表示例';
 
-  /// 渲染单个条目（函数级注释）
+  // ==================== ViewModel ====================
   @override
-  Widget buildItem(
-    BuildContext context,
-    LiteUserListVM vm,
-    LiteUser item,
-    int index,
-  ) {
-    return ListTile(title: Text(item.name), subtitle: Text('索引：$index'));
+  LiteUserListVM createViewModel() => LiteUserListVM();
+
+  // ==================== 列表渲染 ====================
+  @override
+  Widget buildItem(BuildContext context, LiteUser item, int index) {
+    return ListTile(
+      title: Text(item.name),
+      subtitle: Text('索引：$index'),
+    );
   }
 }

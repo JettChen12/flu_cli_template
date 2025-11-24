@@ -34,24 +34,6 @@ import 'theme/status_views_theme.dart';
 abstract class BasePage<VM extends BaseViewModel> extends StatefulWidget {
   const BasePage({super.key});
 
-  /// 是否显示 AppBar（默认 true）
-  bool get showAppBar => true;
-
-  /// AppBar 标题（默认空串）
-  String get title => '';
-
-  /// AppBar 操作按钮（默认 null）
-  List<Widget>? get actions => null;
-
-  /// 是否显示返回按钮（默认自动判断）
-  bool? get showBackButton => null;
-
-  /// 背景颜色（默认 null）
-  Color? get backgroundColor => null;
-
-  /// 是否启用 SafeArea（默认 true）
-  bool get useSafeArea => true;
-
   @override
   State<BasePage<VM>> createState();
 }
@@ -70,25 +52,25 @@ abstract class BasePageState<VM extends BaseViewModel, T extends BasePage<VM>>
   /// 构建内容区域
   Widget buildContent(BuildContext context);
 
-  // ==================== 可选重写的方法 ====================
+  // ==================== 可选重写的 UI 配置 ====================
 
-  /// 是否显示 AppBar（透传自 Widget 层）
-  bool get showAppBar => widget.showAppBar;
+  /// 是否显示 AppBar（默认 true）
+  bool get showAppBar => true;
 
-  /// AppBar 标题（透传自 Widget 层）
-  String get title => widget.title;
+  /// AppBar 标题（默认空串）
+  String get title => '';
 
-  /// AppBar 操作按钮（透传自 Widget 层）
-  List<Widget>? get actions => widget.actions;
+  /// AppBar 操作按钮（默认 null）
+  List<Widget>? get actions => null;
 
-  /// 是否显示返回按钮（透传自 Widget 层）
-  bool? get showBackButton => widget.showBackButton;
+  /// 是否显示返回按钮（默认自动判断）
+  bool get showBackButton => true;
 
-  /// 背景颜色（透传自 Widget 层）
-  Color? get backgroundColor => widget.backgroundColor;
+  /// 背景颜色（默认 null）
+  Color? get backgroundColor => null;
 
-  /// 是否安全区域（透传自 Widget 层）
-  bool get useSafeArea => widget.useSafeArea;
+  /// 是否启用 SafeArea（默认 true）
+  bool get useSafeArea => true;
 
   // ==================== 生命周期 ====================
 
@@ -142,7 +124,7 @@ abstract class BasePageState<VM extends BaseViewModel, T extends BasePage<VM>>
     return AppBar(
       title: Text(title),
       actions: actions,
-      automaticallyImplyLeading: showBackButton ?? true,
+      automaticallyImplyLeading: showBackButton,
     );
   }
 

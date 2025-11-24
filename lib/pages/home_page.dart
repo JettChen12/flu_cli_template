@@ -12,10 +12,15 @@ class HomePage extends BasePage<HomeViewModel> {
 }
 
 class _HomePageState extends BasePageState<HomeViewModel, HomePage> {
+  // ==================== UI 配置 ====================
   @override
   String get title => '首页';
+
+  // ==================== ViewModel ====================
   @override
   HomeViewModel createViewModel() => HomeViewModel();
+
+  // ==================== UI 构建 ====================
   @override
   Widget buildContent(BuildContext context) {
     return Center(

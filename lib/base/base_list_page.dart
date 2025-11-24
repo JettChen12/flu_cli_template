@@ -10,48 +10,51 @@ abstract class BaseListPage<T, VM extends BaseListViewModel<T>>
   /// 构造函数
   const BaseListPage({super.key});
 
-  /// 子类必须实现：创建 ViewModel 实例
-  VM createListViewModel();
+  @override
+  State<BaseListPage<T, VM>> createState();
+}
+
+/// 列表页面State基类 - 用户继承此类
+abstract class BaseListPageState<T, VM extends BaseListViewModel<T>,
+    W extends BaseListPage<T, VM>> extends BasePageState<VM, W> {
+  late final ScrollController _controller;
+
+  // ==================== 子类必须实现 ====================
 
   /// 渲染单个条目
-  Widget buildItem(BuildContext context, VM vm, T item, int index);
+  Widget buildItem(BuildContext context, T item, int index);
 
-  /// 可选：头部、尾部、状态页覆盖（函数级注释）
+  // ==================== 可选重写的列表配置 ====================
 
-  /// 构建成功态的列表体（函数级注释）
+  /// 构建成功态的列表体
   /// 返回 null 使用默认 ListView.builder；可自定义 SliverList/GridView 等容器
-  Widget? buildListWidget(BuildContext context, VM vm) => null;
-  Widget? buildHeader(BuildContext context, VM vm) => null;
-  Widget? buildFooter(BuildContext context, VM vm) => null;
-  Widget? buildLoading(BuildContext context, VM vm) => null;
-  Widget? buildError(BuildContext context, VM vm, String? msg) => null;
-  Widget? buildEmpty(BuildContext context, VM vm) => null;
+  Widget? buildListWidget(BuildContext context) => null;
 
-  /// 可选：替换底部“加载更多”视图
+  Widget? buildHeader(BuildContext context) => null;
+  Widget? buildFooter(BuildContext context) => null;
+
+  /// 可选：替换底部"加载更多"视图
   Widget? loadMoreFooterBuilder(
     BuildContext context,
-    VM vm,
     bool hasMore,
     bool isLoadingMore,
   ) =>
       null;
 
   /// 刷新容器包裹（用于接入第三方刷新库）
-  Widget refreshWrapperBuilder(BuildContext context, Widget child, VM vm) =>
-      child;
+  Widget refreshWrapperBuilder(BuildContext context, Widget child) => child;
 
-  /// 列表体外层包裹（函数级注释）
+  /// 列表体外层包裹
   /// 用于添加 Scrollbar、NotificationListener、吸顶 Header 等额外结构
-  Widget listWrapperBuilder(BuildContext context, Widget list, VM vm) => list;
+  Widget listWrapperBuilder(BuildContext context, Widget list) => list;
 
-  /// 提供自定义 ScrollController（函数级注释）
+  /// 提供自定义 ScrollController
   /// 返回 null 使用内部控制器；非空时由外部管理其生命周期
-  ScrollController? provideScrollController(BuildContext context, VM vm) =>
-      null;
+  ScrollController? provideScrollController(BuildContext context) => null;
 
-  /// 滚动事件回调（函数级注释）
+  /// 滚动事件回调
   /// 可用于自定义触底策略或滚动埋点
-  void onScroll(BuildContext context, ScrollPosition position, VM vm) {}
+  void onScroll(BuildContext context, ScrollPosition position) {}
 
   /// 是否启用自动触底加载
   bool get enableAutoLoadMore => true;
@@ -59,21 +62,10 @@ abstract class BaseListPage<T, VM extends BaseListViewModel<T>>
   /// 触底阈值
   double get loadMoreThreshold => 100;
 
-  /// 是否启用下拉刷新（透传到 BasePageState）
+  /// 是否启用下拉刷新
   bool get enableRefresh => false;
 
-  @override
-  State<BaseListPage<T, VM>> createState() => _BaseListPageState<T, VM>();
-}
-
-class _BaseListPageState<T, VM extends BaseListViewModel<T>>
-    extends BasePageState<VM, BaseListPage<T, VM>> {
-  late final ScrollController _controller =
-      widget.provideScrollController(context, viewModel) ?? ScrollController();
-
-  /// 创建 ViewModel（使用注入的实例）
-  @override
-  VM createViewModel() => widget.createListViewModel();
+  // ==================== 内部实现 ====================
 
   /// 页面是否为空：依据列表数据判断
   @override
@@ -82,24 +74,27 @@ class _BaseListPageState<T, VM extends BaseListViewModel<T>>
   @override
   void initState() {
     super.initState();
+    _controller = provideScrollController(context) ?? ScrollController();
     _controller.addListener(_onScroll);
   }
 
   @override
   void dispose() {
     _controller.removeListener(_onScroll);
-    _controller.dispose();
+    if (provideScrollController(context) == null) {
+      _controller.dispose();
+    }
     super.dispose();
   }
 
   /// 触底检测：接近底部时尝试加载更多
   void _onScroll() {
-    widget.onScroll(context, _controller.position, viewModel);
-    if (!widget.enableAutoLoadMore) return;
+    onScroll(context, _controller.position);
+    if (!enableAutoLoadMore) return;
     if (!_controller.hasClients) return;
     final max = _controller.position.maxScrollExtent;
     final offset = _controller.offset;
-    if (offset >= max - widget.loadMoreThreshold) {
+    if (offset >= max - loadMoreThreshold) {
       viewModel.loadMore();
     }
   }
@@ -108,8 +103,8 @@ class _BaseListPageState<T, VM extends BaseListViewModel<T>>
   @override
   Widget buildContent(BuildContext context) {
     Widget body = _buildListWidget();
-    if (widget.enableRefresh) {
-      body = widget.refreshWrapperBuilder(context, body, viewModel);
+    if (enableRefresh) {
+      body = refreshWrapperBuilder(context, body);
     }
     return body;
   }
@@ -118,18 +113,18 @@ class _BaseListPageState<T, VM extends BaseListViewModel<T>>
   Widget _buildListWidget() {
     final vm = viewModel;
     final theme = Theme.of(context).extension<StatusViewsTheme>();
-    final list = widget.buildListWidget(context, vm) ??
+    final list = buildListWidget(context) ??
         ListView.builder(
           controller: _controller,
           itemCount: vm.items.length + 1,
           itemBuilder: (ctx, i) {
             if (i == 0) {
-              final header = widget.buildHeader(ctx, vm);
+              final header = buildHeader(ctx);
               if (header != null) return header;
             }
             final last = i == vm.items.length;
             if (last) {
-              final localFooter = widget.buildFooter(ctx, vm);
+              final localFooter = buildFooter(ctx);
               if (localFooter != null) return localFooter;
 
               if (vm.loadMoreFailed) {
@@ -166,9 +161,9 @@ class _BaseListPageState<T, VM extends BaseListViewModel<T>>
               );
             }
             final item = vm.items[i];
-            return widget.buildItem(ctx, vm, item, i);
+            return buildItem(ctx, item, i);
           },
         );
-    return widget.listWrapperBuilder(context, list, vm);
+    return listWrapperBuilder(context, list);
   }
 }
