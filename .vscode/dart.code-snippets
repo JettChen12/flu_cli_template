@@ -56,6 +56,13 @@
       "\t// 7. 生命周期方法（仅必要时使用）",
       "\t// ------------------------------",
       "",
+      "\t// ------------------------------",
+      "\t// 8. 资源释放",
+      "\t// ------------------------------",
+      "\t@override",
+      "\tvoid dispose() {",
+      "\t\tsuper.dispose();",
+      "\t}"
     ]
   },
   "无状态 分层模版": {
@@ -81,74 +88,6 @@
       "\t// 3. 辅助方法（UI计算/转换）",
       "\t// ------------------------------",
       "",
-    ]
-  },
-  "状态页 组件分层模板": {
-    "prefix": "stWidget",
-    "description": "Flutter 可复用组件的分层结构模板",
-    "body": [
-      "import 'package:flutter/material.dart';",
-      "",
-      "class ${1:Custom} extends StatefulWidget {",
-      "\t// ------------------------------",
-      "\t// 1. 外部配置参数（构造函数）",
-      "\t// ------------------------------",
-      "",
-      "\t/// 构造函数",
-      "\tconst ${1:Custom}({",
-      "\t\tsuper.key,   ",
-      "\t});",
-      "",
-      "\t@override",
-      "\tState<${1:Custom}> createState() => _${1:Custom}State();",
-      "}",
-      "",
-      "class _${1:Custom}State extends State<${1:Custom}> {",
-      "\t${2:stLay 组件分层模版}",
-      "}",
-      "$0"
-    ]
-  },
-  "轻量无状态 界面分层模版": {
-    "prefix": "lessPage",
-    "description": "Flutter 轻量无状态界面（StatelessWidget）模板",
-    "body": [
-      "import 'package:flutter/material.dart';",
-      "",
-      "class ${1:Custom}Page extends StatelessWidget {",
-      "\t// ------------------------------",
-      "\t// 1. 外部配置参数（构造函数）",
-      "\t// ------------------------------",
-      "",
-      "\t/// 构造函数",
-      "\tconst ${1:Custom}Page({",
-      "\t\tsuper.key,",
-      "\t});",
-      "",
-      "\t${2:lessLay 界面分层模版}",
-      "}",
-      "$0"
-    ]
-  },
-  "轻量无状态 组件分层模板": {
-    "prefix": "lessWidget",
-    "description": "Flutter 轻量无状态组件（StatelessWidget）模板",
-    "body": [
-      "import 'package:flutter/material.dart';",
-      "",
-      "class ${1:CustomWidget} extends StatelessWidget {",
-      "\t// ------------------------------",
-      "\t// 1. 外部配置参数（构造函数）",
-      "\t// ------------------------------",
-      "",
-      "\t/// 构造函数",
-      "\tconst ${1:CustomWidget}({",
-      "\t\tsuper.key,",
-      "\t});",
-      "",
-      "\t${2:lessLay 组件分层模版}",
-      "}",
-      "$0"
     ]
   },
   "flu.stPage": {
@@ -494,6 +433,53 @@
       "  }",
       "}",
       ""
+    ]
+  },
+  "flu.listPage": {
+    "prefix": "listPage",
+    "description": "List Page (BaseListPage)",
+    "body": [
+      "import 'package:flutter/material.dart';",
+      "import '../base/base_list_page.dart';",
+      "import '{{vm_import}}';",
+      "",
+      "class {{Name}}Page extends BaseListPage<{{Name}}ViewModel, {{ModelName}}> {",
+      "  const {{Name}}Page({super.key});",
+      "",
+      "  @override",
+      "  State<{{Name}}Page> createState() => _{{Name}}PageState();",
+      "}",
+      "",
+      "class _{{Name}}PageState extends BaseListPageState<{{Name}}ViewModel, {{ModelName}}, {{Name}}Page> {",
+      "  @override",
+      "  String get title => '{{title}}';",
+      "",
+      "  @override",
+      "  {{Name}}ViewModel createViewModel() => {{Name}}ViewModel();",
+      "",
+      "  @override",
+      "  Widget buildItem(BuildContext context, {{ModelName}} item, int index) {",
+      "    return ListTile(",
+      "      title: Text(item.toString()),",
+      "    );",
+      "  }",
+      "}"
+    ]
+  },
+  "flu.listViewModel": {
+    "prefix": "listViewModel",
+    "description": "List ViewModel (BaseListViewModel)",
+    "body": [
+      "import '../base/base_list_viewmodel.dart';",
+      "",
+      "class {{Name}}ViewModel extends BaseListViewModel<{{ModelName}}> {",
+      "  @override",
+      "  Future<List<{{ModelName}}>> loadData({int pageNum = 1}) async {",
+      "    // TODO: Load data from service",
+      "    await Future.delayed(const Duration(seconds: 1));",
+      "    return [];",
+      "  }",
+      "}"
     ]
   }
 }
