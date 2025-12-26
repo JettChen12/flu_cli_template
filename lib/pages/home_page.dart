@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../base/base_page.dart';
+import '../core/base/base_page.dart';
 import '../config/routes.dart';
 import '../viewmodels/home_viewmodel.dart';
 import '../widgets/counter_display_widget.dart';
@@ -44,6 +44,11 @@ class _HomePageState extends BasePageState<HomeViewModel, HomePage> {
             onPressed: () =>
                 Navigator.pushNamed(context, AppRoutes.liteUserList),
             child: const Text('去用户列表'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.pushNamed(context, AppRoutes.gallery),
+            child: const Text('照片画廊（网络层示例）'),
           ),
         ],
       ),

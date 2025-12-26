@@ -1,4 +1,4 @@
-import '../base/base_list_viewmodel.dart';
+import '../core/base/base_list_viewmodel.dart';
 
 /// 简单用户模型（函数级注释）
 class LiteUser {

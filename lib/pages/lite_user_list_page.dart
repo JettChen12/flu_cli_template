@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../base/base_list_page.dart';
+import '../core/base/base_list_page.dart';
 import '../viewmodels/index.dart';
 
 class LiteUserListPage extends BaseListPage<LiteUser, LiteUserListVM> {

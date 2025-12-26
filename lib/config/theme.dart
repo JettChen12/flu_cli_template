@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../base/theme/status_views_theme.dart';
+import '../core/base/theme/status_views_theme.dart';
 
 class AppTheme {
   AppTheme._();
