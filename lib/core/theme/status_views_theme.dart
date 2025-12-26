@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
-
-/// 状态占位页全局配置（函数级注释）
-///
-/// - 统一的 ThemeExtension，用于 Loading/Error/Empty/LoadMore 视图
 class StatusViewsTheme extends ThemeExtension<StatusViewsTheme> {
   final Widget Function(BuildContext ctx)? loadingBuilder;
   final Widget Function(BuildContext ctx, String? msg)? errorBuilder;
   final Widget Function(BuildContext ctx)? emptyBuilder;
   final Color? refreshIndicatorColor;
   final Widget Function(BuildContext ctx, bool hasMore)? loadMoreBuilder;
-
   const StatusViewsTheme({
     this.loadingBuilder,
     this.errorBuilder,
@@ -17,7 +12,6 @@ class StatusViewsTheme extends ThemeExtension<StatusViewsTheme> {
     this.refreshIndicatorColor,
     this.loadMoreBuilder,
   });
-
   @override
   StatusViewsTheme copyWith({
     Widget Function(BuildContext)? loadingBuilder,
@@ -35,7 +29,6 @@ class StatusViewsTheme extends ThemeExtension<StatusViewsTheme> {
       loadMoreBuilder: loadMoreBuilder ?? this.loadMoreBuilder,
     );
   }
-
   @override
   ThemeExtension<StatusViewsTheme> lerp(
     ThemeExtension<StatusViewsTheme>? other,
@@ -44,3 +37,4 @@ class StatusViewsTheme extends ThemeExtension<StatusViewsTheme> {
     return this;
   }
 }
+

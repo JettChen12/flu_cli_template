@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'base_list_viewmodel.dart';
 import 'base_page.dart';
-import 'theme/status_views_theme.dart';
+import '../theme/status_views_theme.dart';
 
 /// 列表页面基类：在 BasePage 基础上扩展列表体与触底加载能力
 abstract class BaseListPage<T, VM extends BaseListViewModel<T>>
@@ -167,3 +167,4 @@ abstract class BaseListPageState<T, VM extends BaseListViewModel<T>,
     return listWrapperBuilder(context, list);
   }
 }
+

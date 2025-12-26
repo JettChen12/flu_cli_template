@@ -132,3 +132,4 @@ abstract class BaseListViewModel<T> extends BaseViewModel {
     }
   }
 }
+

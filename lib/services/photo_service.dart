@@ -1,8 +1,6 @@
 import 'package:dio/dio.dart';
 
 import '../models/photo_model.dart';
-import '../utils/http/api_response.dart';
-import '../utils/http/http_util.dart';
 
 /// 照片服务示例
 /// 演示如何使用 HttpUtil 进行网络请求

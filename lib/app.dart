@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'config/routes.dart';
-import 'config/theme.dart';
+import 'core/router/app_routes.dart';
+import 'core/theme/app_theme.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -9,8 +9,8 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: '{{projectName}}',
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,
       initialRoute: AppRoutes.home,
       routes: AppRoutes.routes,
