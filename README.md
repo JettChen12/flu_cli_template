@@ -1,92 +1,154 @@
-# Flu Template - Lite
+# Flu Template Lite
 
-轻量级 Flutter 模板，适合小型项目和快速原型开发。
+轻量级 Flutter MVVM 项目模板，适合快速原型和小型项目。
 
-## 特点
+## 🚀 快速开始
 
--   ✅ 最小依赖，快速启动
--   ✅ 单文件结构，适合小型项目
--   ✅ Material 3 设计
--   ✅ MVVM 架构
+### 方式一：VSCode 插件（推荐）
 
-## 使用方式
+1. 安装 [Flu Helper](https://marketplace.visualstudio.com/items?itemName=psvmc.flu-helper) 插件
+2. 按 `Cmd+Shift+P`（Mac）或 `Ctrl+Shift+P`（Windows）
+3. 输入 `Flu: New Project`
+4. 按提示选择模板和配置
 
-### 方式 1: 通过 flu-cli 创建项目（推荐）
+### 方式二：命令行工具
 
 ```bash
 # 安装 flu-cli
 npm install -g flu-cli
 
 # 创建项目
-flu-cli new my_app --template lite
+flu-cli new my_app -t lite
 cd my_app
 flutter run
 ```
 
-### 方式 2: 直接 clone 模板仓库
+### 方式三：直接克隆模板
 
 ```bash
-# Clone 仓库
-git clone https://gitee.com/flu-org/template-lite.git my_app
+# 1. 克隆
+git clone https://gitee.com/psvmc/template-lite.git my_app
 cd my_app
 
-# 安装依赖并运行（无需 init.sh）
+# 2. 初始化（可选，添加网络层等功能）
+dart scripts/init.dart
+
+# 3. 运行
 flutter pub get
 flutter run
 ```
 
-## 项目结构
+## 📦 项目结构
 
 ```
 lib/
-├── main.dart           # 应用入口
-├── app.dart            # 应用配置
-├── pages/              # 页面
-├── viewmodels/         # 视图模型
-├── widgets/            # 简单组件
-├── components/         # 复合组件
-├── services/           # 业务服务
-├── models/             # 数据模型
-├── config/             # 配置
-└── utils/              # 工具类
+├── core/                # 基础设施层
+│   ├── base/            # MVVM 基础组件
+│   ├── router/          # 路由
+│   └── theme/           # 主题
+├── pages/               # 页面
+├── viewmodels/          # 视图模型
+├── services/            # 服务层
+├── models/              # 数据模型
+├── widgets/             # 通用组件
+└── main.dart            # 入口
 ```
 
-📖 查看 [详细架构说明](./STRUCTURE.md)
+## 🔧 可选功能
 
-## 开发指南
+运行 `dart scripts/init.dart` 可添加：
 
-### 添加新页面
+-   ✅ **网络请求层**（HttpUtil + Dio）
+-   ✅ **本地存储**（StorageUtil + SharedPreferences）
+-   ✅ **应用配置**（AppConfig + 首次启动判断）
 
-```bash
-# 使用 flu-cli（如果在 flu-cli 项目中）
-flu-cli add page profile
+### 初始化后的结构
 
-# 手动创建
-# 1. 创建 lib/pages/profile_page.dart
-# 2. 创建 lib/viewmodels/profile_view_model.dart
-# 3. 在 lib/app.dart 中添加路由
+```
+lib/core/
+├── base/                # MVVM 基础（默认）
+├── router/              # 路由（默认）
+├── theme/               # 主题（默认）
+├── config/              # 应用配置（init 后添加）
+├── storage/             # 本地存储（init 后添加）
+└── network/             # 网络请求（init 后添加）
 ```
 
-### 添加新服务
+## 📖 使用示例
 
-```bash
-# 创建 lib/services/xxx_service.dart
-# 在 ViewModel 中注入使用
+### 基础页面
+
+```dart
+class HomePage extends BasePage<HomeViewModel> {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends BasePageState<HomeViewModel, HomePage> {
+  @override
+  HomeViewModel createViewModel() => HomeViewModel();
+
+  @override
+  String get title => '首页';
+
+  @override
+  Widget buildContent(BuildContext context) {
+    return Center(
+      child: Text('Hello, ${viewModel.userName}'),
+    );
+  }
+}
 ```
 
-## 常见问题
+### 列表页面
 
-**Q: 如何管理状态？**
-A: 推荐使用 Provider 或 GetX，在 ViewModel 中管理状态。
+```dart
+class UserListPage extends BaseListPage<User, UserListViewModel> {
+  const UserListPage({super.key});
 
-**Q: 如何处理网络请求？**
-A: 在 Service 层封装 API 调用，ViewModel 调用 Service。
+  @override
+  State<UserListPage> createState() => _UserListPageState();
+}
 
-**Q: 如何组织路由？**
-A: 在 `lib/config/routes.dart` 中统一管理路由。
+class _UserListPageState
+    extends BaseListPageState<User, UserListViewModel, UserListPage> {
+  @override
+  UserListViewModel createViewModel() => UserListViewModel();
 
-## 相关链接
+  @override
+  String get title => '用户列表';
 
--   [Flu CLI 文档](https://gitee.com/flu-org/flu-cli-docs)
--   [Flutter 官方文档](https://flutter.dev)
--   [MVVM 架构指南](https://gitee.com/flu-org/flu-cli-docs/guide/architecture)
+  @override
+  Widget buildItem(BuildContext context, User item, int index) {
+    return ListTile(
+      title: Text(item.name),
+      subtitle: Text(item.email),
+    );
+  }
+}
+```
+
+### 网络请求（需先运行 init.dart）
+
+```dart
+class UserService {
+  final _http = HttpUtil();
+
+  Future<User> getUser(String id) async {
+    final data = await _http.get('/users/$id');
+    return User.fromJson(data);
+  }
+}
+```
+
+## 📚 文档
+
+-   [完整文档](https://psvmc.gitee.io/flu-cli)
+-   [flu-cli 使用指南](https://psvmc.gitee.io/flu-cli/guide/getting-started)
+-   [VSCode 插件使用](https://psvmc.gitee.io/flu-cli/guide/vscode-extension)
+
+## 📄 License
+
+MIT

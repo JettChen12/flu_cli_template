@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'base_viewmodel.dart';
 import '../theme/status_views_theme.dart';
+import 'base_viewmodel.dart';
 
 /// Page 基类
 ///
@@ -231,4 +231,3 @@ abstract class BasePageState<VM extends BaseViewModel, T extends BasePage<VM>>
     }
   }
 }
-

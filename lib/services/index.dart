@@ -1,4 +1,2 @@
-// 导出所有 Service
-
-// export 'api_service.dart';
-export 'photo_service.dart';
+// 服务层导出
+// 运行 dart scripts/init.dart 添加网络层后，可在此添加服务
