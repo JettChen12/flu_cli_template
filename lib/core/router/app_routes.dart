@@ -5,7 +5,7 @@ import '../../pages/index.dart';
 ///
 /// 使用方式：
 /// Navigator.pushNamed(context, AppRoutes.home);
-/// 或 RouterUtil.pushNamed(context, AppRoutes.home);
+/// 或 NavigatorUtil.pushNamed(AppRoutes.home);
 class AppRoutes {
   AppRoutes._();
 

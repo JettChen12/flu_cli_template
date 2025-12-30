@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 // ------------------------------
 // 导航工具类
 // 提供页面跳转、返回等常用导航功能
-// 自动适配 Material 和 GetX
 // ------------------------------
 class NavigatorUtil {
   // ------------------------------
@@ -124,7 +123,6 @@ class NavigatorUtil {
 
   /// 返回上一页，如果键盘弹起则先关闭键盘
   static void popWithKeyboardCheck<T>([T? result]) {
-    // Material 模式：检查键盘
     final context = navigatorKey.currentContext;
     if (context == null) {
       pop<T>(result);

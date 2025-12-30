@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'core/index.dart';
 
 class App extends StatelessWidget {
@@ -8,7 +7,8 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '{{projectName}}',
+      navigatorKey: NavigatorUtil.navigatorKey,
+      title: 'Flutter App',
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,
