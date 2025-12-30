@@ -12,8 +12,10 @@ class AppRoutes {
   // 路由常量
   static const String home = '/';
   static const String splash = '/splash';
+  static const String photoList = '/photo-list';
+  static const String photoDetail = '/photo-detail';
   static const String settings = '/settings';
-  static const String profile = '/profile';
+  static const String liteUserList = '/liteUserList';
   static const String login = '/login';
 
   /// Material 路由映射
@@ -21,7 +23,7 @@ class AppRoutes {
   static Map<String, WidgetBuilder> get routes {
     return {
       home: (context) => const HomePage(),
-      profile: (context) => const LiteUserListPage(),
+      liteUserList: (context) => const LiteUserListPage(),
     };
   }
 }

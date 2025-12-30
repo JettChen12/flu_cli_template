@@ -41,7 +41,7 @@ class _HomePageState extends BasePageState<HomeViewModel, HomePage> {
           ),
           const SizedBox(height: 20),
           ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, AppRoutes.profile),
+            onPressed: () => NavigatorUtil.pushNamed(AppRoutes.liteUserList),
             child: const Text('去用户列表'),
           ),
         ],

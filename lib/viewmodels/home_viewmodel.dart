@@ -10,6 +10,7 @@ class HomeViewModel extends BaseViewModel {
   /// - 首屏保持成功态，展示既有 UI
   @override
   Future<void> onInit() async {
+    super.onInit();
     setState(ViewState.success);
   }
 

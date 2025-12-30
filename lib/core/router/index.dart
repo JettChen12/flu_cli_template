@@ -1,2 +1,2 @@
 export 'app_routes.dart';
-export 'router_util.dart';
+export 'navigator_util.dart';

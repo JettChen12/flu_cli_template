@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'core/router/app_routes.dart';
-import 'core/theme/app_theme.dart';
+
+import 'core/index.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
