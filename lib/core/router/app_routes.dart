@@ -12,6 +12,7 @@ class AppRoutes {
   // 路由常量
   static const String home = '/';
   static const String userList = '/user-list';
+  // 网络示例路由 - 由 CLI 动态注入
 
   /// Material 路由映射
   /// 在 app.dart 中使用: MaterialApp(routes: AppRoutes.routes, ...)
@@ -19,6 +20,7 @@ class AppRoutes {
     return {
       home: (context) => const HomePage(),
       userList: (context) => const UserListPage(),
+      // 网络示例路由映射 - 由 CLI 动态注入
     };
   }
 }

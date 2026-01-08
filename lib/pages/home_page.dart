@@ -39,7 +39,7 @@ class _HomePageState extends BasePageState<HomeViewModel, HomePage> {
                 // 计数器卡片 (状态管理示例)
                 _buildCounterCard(),
 
-                // 图库入口卡片 (分页列表示例)
+                // 图库入口卡片 (网络示例) - 由 CLI 动态注入
 
                 // 用户列表入口卡片 (分页加载列表示例)
                 _buildUserListCard(),
