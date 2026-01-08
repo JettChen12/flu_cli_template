@@ -29,12 +29,15 @@ abstract class BaseListViewModel<T> extends BaseViewModel {
     hasMore = true;
     try {
       final list = await fetchPage(page: page, pageSize: pageSize);
+      if (isDisposed) return; // 异步完成后检查是否已释放
+
       items
         ..clear()
         ..addAll(list);
       _configHasMore(list);
       setState(ViewState.success);
     } catch (e) {
+      if (isDisposed) return; // 捕获异常后也需检查
       setState(ViewState.error, error: e.toString());
     }
   }
@@ -42,19 +45,22 @@ abstract class BaseListViewModel<T> extends BaseViewModel {
   /// 下拉刷新（函数级注释）
   @override
   Future<void> refreshData() async {
-    if (isRefreshing) return;
+    if (isRefreshing || isDisposed) return; // 添加释放检查
     setRefreshing(true);
     final old = state;
     try {
       page = 1;
       hasMore = true;
       final list = await fetchPage(page: page, pageSize: pageSize);
+      if (isDisposed) return; // 异步完成后检查是否已释放
+
       items
         ..clear()
         ..addAll(list);
       _configHasMore(list);
       setState(ViewState.success);
     } catch (_) {
+      if (isDisposed) return; // 捕获异常后也需检查
       // 刷新失败回退原状态
       setState(old);
     } finally {
@@ -64,19 +70,22 @@ abstract class BaseListViewModel<T> extends BaseViewModel {
 
   /// 加载更多（函数级注释）
   Future<void> loadMore() async {
-    if (!hasMore || isLoadingMore) return;
+    if (!hasMore || isLoadingMore || isDisposed) return; // 添加释放检查
     isLoadingMore = true;
     loadMoreFailed = false;
     loadMoreError = null;
     try {
       final next = page + 1;
       final list = await fetchPage(page: next, pageSize: pageSize);
+      if (isDisposed) return; // 异步完成后检查是否已释放
+
       if (list.isNotEmpty) {
         items.addAll(list);
         page = next;
       }
       _configHasMore(list);
     } catch (e) {
+      if (isDisposed) return; // 捕获异常后也需检查
       loadMoreFailed = true;
       loadMoreError = e;
     } finally {
@@ -93,7 +102,6 @@ abstract class BaseListViewModel<T> extends BaseViewModel {
     items.clear();
     loadMoreFailed = false;
     loadMoreError = null;
-    notifyListeners();
     setState(ViewState.idle);
   }
 
@@ -109,27 +117,48 @@ abstract class BaseListViewModel<T> extends BaseViewModel {
     items.clear();
     page = 1;
     hasMore = true;
-    notifyListeners();
+    notifyDataChange();
   }
 
   /// 数据操作：添加（函数级注释）
   void addItem(T item) {
     items.add(item);
-    notifyListeners();
+    notifyDataChange();
   }
 
   /// 数据操作：移除（函数级注释）
   void removeItem(T item) {
     items.remove(item);
-    notifyListeners();
+    notifyDataChange();
   }
 
   /// 数据操作：更新（函数级注释）
   void updateItem(int index, T item) {
     if (index >= 0 && index < items.length) {
       items[index] = item;
-      notifyListeners();
+      notifyDataChange();
     }
   }
-}
 
+  /// 批量操作：批量添加
+  void addItems(List<T> newItems) {
+    if (newItems.isEmpty) return;
+    items.addAll(newItems);
+    notifyDataChange();
+  }
+
+  /// 批量操作：批量移除
+  void removeItems(List<T> targets) {
+    if (targets.isEmpty) return;
+    items.removeWhere((item) => targets.contains(item));
+    notifyDataChange();
+  }
+
+  /// 批量操作：替换整个列表
+  void replaceItems(List<T> newItems) {
+    items
+      ..clear()
+      ..addAll(newItems);
+    notifyDataChange();
+  }
+}

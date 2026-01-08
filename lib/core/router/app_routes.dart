@@ -11,12 +11,7 @@ class AppRoutes {
 
   // 路由常量
   static const String home = '/';
-  static const String splash = '/splash';
-  static const String photoList = '/photo-list';
-  static const String photoDetail = '/photo-detail';
-  static const String settings = '/settings';
   static const String userList = '/user-list';
-  static const String login = '/login';
 
   /// Material 路由映射
   /// 在 app.dart 中使用: MaterialApp(routes: AppRoutes.routes, ...)

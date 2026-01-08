@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/status_views_theme.dart';
+import '../theme/index.dart';
 import 'base_list_viewmodel.dart';
 import 'base_page.dart';
 
@@ -26,14 +26,36 @@ abstract class BaseListPageState<T, VM extends BaseListViewModel<T>,
 
   // ==================== 可选重写的列表配置 ====================
 
-  /// 构建成功态的列表体
-  /// 返回 null 使用默认 ListView.builder；可自定义 SliverList/GridView 等容器
+  /// 构建列表容器（可选）
+  ///
+  /// **返回 null**：使用默认 ListView.builder
+  ///
+  /// **自定义列表容器**：
+  /// - 请使用 `scrollController` 以支持上拉加载
+  /// - 原生刷新功能仍然生效（除非 `enableRefresh = false`）
+  ///
+  /// 示例：
+  /// ```dart
+  /// @override
+  /// Widget buildListWidget(BuildContext context) {
+  ///   return GridView.builder(
+  ///     controller: scrollController,  // 必须绑定！
+  ///     itemCount: viewModel.items.length,
+  ///     itemBuilder: (ctx, i) => buildItem(ctx, viewModel.items[i], i),
+  ///   );
+  /// }
+  /// ```
   Widget? buildListWidget(BuildContext context) => null;
 
+  /// 构建列表 Header（可选）
   Widget? buildHeader(BuildContext context) => null;
-  Widget? buildFooter(BuildContext context) => null;
 
-  /// 可选：替换底部"加载更多"视图
+  /// 自定义"加载更多"视图（可选）
+  ///
+  /// @param hasMore 是否还有更多数据
+  /// @param isLoadingMore 是否正在加载
+  ///
+  /// 返回 null 使用默认样式
   Widget? loadMoreFooterBuilder(
     BuildContext context,
     bool hasMore,
@@ -42,7 +64,14 @@ abstract class BaseListPageState<T, VM extends BaseListViewModel<T>,
       null;
 
   /// 刷新容器包裹（用于接入第三方刷新库）
-  Widget refreshWrapperBuilder(BuildContext context, Widget child) => child;
+  /// 默认使用 RefreshIndicator，可重写此方法接入第三方库（如 pull_to_refresh）
+  Widget refreshWrapperBuilder(BuildContext context, Widget child) {
+    if (!enableRefresh) return child;
+    return RefreshIndicator(
+      onRefresh: onRefreshCallback,
+      child: child,
+    );
+  }
 
   /// 列表体外层包裹
   /// 用于添加 Scrollbar、NotificationListener、吸顶 Header 等额外结构
@@ -51,6 +80,16 @@ abstract class BaseListPageState<T, VM extends BaseListViewModel<T>,
   /// 提供自定义 ScrollController
   /// 返回 null 使用内部控制器；非空时由外部管理其生命周期
   ScrollController? provideScrollController(BuildContext context) => null;
+
+  /// 下拉刷新回调（供第三方库使用）
+  Future<void> onRefreshCallback() async {
+    await viewModel.refreshData();
+  }
+
+  /// 上拉加载回调（供第三方库使用）
+  Future<void> onLoadMoreCallback() async {
+    await viewModel.loadMore();
+  }
 
   /// 滚动事件回调
   /// 可用于自定义触底策略或滚动埋点
@@ -65,11 +104,20 @@ abstract class BaseListPageState<T, VM extends BaseListViewModel<T>,
   /// 是否启用下拉刷新
   bool get enableRefresh => false;
 
+  /// 列表页 默认关闭 safeAreaBottom
+  @override
+  bool get safeAreaBottom => false;
+
   // ==================== 内部实现 ====================
 
   /// 页面是否为空：依据列表数据判断
   @override
   bool get isEmptyContent => viewModel.items.isEmpty;
+
+  /// 内部 ScrollController（供子类使用）
+  /// 当重写 buildListWidget 时，请绑定此 controller 以支持上拉加载
+  @protected
+  ScrollController get scrollController => _controller;
 
   @override
   void initState() {
@@ -95,17 +143,15 @@ abstract class BaseListPageState<T, VM extends BaseListViewModel<T>,
     final max = _controller.position.maxScrollExtent;
     final offset = _controller.offset;
     if (offset >= max - loadMoreThreshold) {
-      viewModel.loadMore();
+      onLoadMoreCallback();
     }
   }
 
-  /// 构建成功态内容：列表 + 底部 Footer
+  /// 构建成功态内容：列表 + 刷新包裹
   @override
   Widget buildContent(BuildContext context) {
     Widget body = _buildListWidget();
-    if (enableRefresh) {
-      body = refreshWrapperBuilder(context, body);
-    }
+    body = refreshWrapperBuilder(context, body);
     return body;
   }
 
@@ -118,15 +164,15 @@ abstract class BaseListPageState<T, VM extends BaseListViewModel<T>,
           controller: _controller,
           itemCount: vm.items.length + 1,
           itemBuilder: (ctx, i) {
+            // 支持自定义 Header
             if (i == 0) {
               final header = buildHeader(ctx);
               if (header != null) return header;
             }
+
             final last = i == vm.items.length;
             if (last) {
-              final localFooter = buildFooter(ctx);
-              if (localFooter != null) return localFooter;
-
+              // 加载失败：显示重试按钮
               if (vm.loadMoreFailed) {
                 return Padding(
                   padding: const EdgeInsets.all(16),
@@ -147,10 +193,20 @@ abstract class BaseListPageState<T, VM extends BaseListViewModel<T>,
                 );
               }
 
+              // 用户自定义加载视图
+              final customFooter = loadMoreFooterBuilder(
+                ctx,
+                vm.hasMore,
+                vm.isLoadingMore,
+              );
+              if (customFooter != null) return customFooter;
+
+              // 主题自定义加载视图
               final globalFooter =
                   theme?.loadMoreBuilder?.call(ctx, vm.hasMore);
               if (globalFooter != null) return globalFooter;
 
+              // 默认加载视图
               return Padding(
                 padding: const EdgeInsets.all(16),
                 child: Center(

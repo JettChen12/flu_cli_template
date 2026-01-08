@@ -1,4 +1,4 @@
-import '../core/base/base_list_viewmodel.dart';
+import '../core/index.dart';
 
 /// 简单用户模型
 class User {
@@ -22,7 +22,8 @@ class UserListViewModel extends BaseListViewModel<User> {
     required int pageSize,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 500));
-    const int maxPage = 3;
+    // 随机生成 3-10 之间的最大页数
+    final int maxPage = 3 + (DateTime.now().millisecondsSinceEpoch % 8);
     if (page > maxPage) return const [];
     return List<User>.generate(
       pageSize,

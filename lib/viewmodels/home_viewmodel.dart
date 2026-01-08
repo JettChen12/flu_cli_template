@@ -1,4 +1,4 @@
-import '../core/base/base_viewmodel.dart';
+import '../core/index.dart';
 
 class HomeViewModel extends BaseViewModel {
   int _counter = 0;
@@ -16,18 +16,18 @@ class HomeViewModel extends BaseViewModel {
 
   void increment() {
     _counter++;
-    notifyListeners();
+    notifyDataChange();
   }
 
   void decrement() {
     if (_counter > 0) {
       _counter--;
-      notifyListeners();
+      notifyDataChange();
     }
   }
 
   void reset() {
     _counter = 0;
-    notifyListeners();
+    notifyDataChange();
   }
 }

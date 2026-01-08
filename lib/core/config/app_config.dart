@@ -7,9 +7,16 @@ import '../storage/storage_util.dart';
 class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Flutter App';
+  static const String appName = '火叶';
   static const String appVersion = '1.0.0';
-  static const String apiBaseUrl = 'https://api.example.com';
+
+  /// 免责声明
+  static const String disclaimer =
+      '本应用仅供学习交流使用，API 数据由第三方提供，本应用不保证数据的准确性、完整性及安全性。如有侵权，请联系删除。';
+
+  /// 国内可直接访问的 API 地址 (示例使用 图虫API)
+  static const String apiBaseUrl = 'https://api.tuchong.com';
+
   static const int apiTimeout = 30000;
   static const int pageSize = 20;
 }
@@ -44,6 +51,9 @@ class AppConfig {
   /// 是否启用日志
   final bool enableLog;
 
+  /// 是否使用 Mock 数据 (用于网络示例演示)
+  final bool useMockData;
+
   // ==================== 生命周期状态 ====================
 
   /// 是否首次启动
@@ -63,6 +73,7 @@ class AppConfig {
     required this.connectTimeout,
     required this.receiveTimeout,
     required this.enableLog,
+    required this.useMockData,
     required this.isFirstLaunch,
     required this.isFirstLaunchAfterUpdate,
     required this.currentVersion,
@@ -74,17 +85,19 @@ class AppConfig {
   /// 必须在应用启动时调用（runApp 之前）
   static Future<void> init({
     String? apiBaseUrl,
-    Duration connectTimeout = const Duration(milliseconds: AppConstants.apiTimeout),
-    Duration receiveTimeout = const Duration(milliseconds: AppConstants.apiTimeout),
+    Duration connectTimeout =
+        const Duration(milliseconds: AppConstants.apiTimeout),
+    Duration receiveTimeout =
+        const Duration(milliseconds: AppConstants.apiTimeout),
     bool? enableLog,
+    bool useMockData = false,
   }) async {
     // 1. 初始化存储
     await StorageUtil.init();
 
     // 2. 获取版本信息
     const currentVersion = AppConstants.appVersion;
-    final previousVersion =
-        StorageUtil.getString(StorageKeys.appVersion) ?? '';
+    final previousVersion = StorageUtil.getString(StorageKeys.appVersion) ?? '';
 
     // 3. 判断启动状态
     final isFirstLaunch = !StorageUtil.containsKey(StorageKeys.isFirstLaunch);
@@ -103,6 +116,7 @@ class AppConfig {
       connectTimeout: connectTimeout,
       receiveTimeout: receiveTimeout,
       enableLog: enableLog ?? kDebugMode,
+      useMockData: useMockData,
       isFirstLaunch: isFirstLaunch,
       isFirstLaunchAfterUpdate: isFirstLaunchAfterUpdate,
       currentVersion: currentVersion,

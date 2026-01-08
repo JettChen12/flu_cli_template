@@ -72,6 +72,12 @@ abstract class BasePageState<VM extends BaseViewModel, T extends BasePage<VM>>
   /// 是否启用 SafeArea（默认 true）
   bool get useSafeArea => true;
 
+  /// SafeArea 上边框（默认 true）
+  bool get safeAreaTop => true;
+
+  /// SafeArea 下边框（默认 true）
+  bool get safeAreaBottom => true;
+
   // ==================== 生命周期 ====================
 
   @override
@@ -107,24 +113,37 @@ abstract class BasePageState<VM extends BaseViewModel, T extends BasePage<VM>>
   @override
   Widget build(BuildContext context) {
     Widget body = _buildBody();
+    body = buildSafeArea(child: body);
+    body = buildScaffold(body: body);
+    return body;
+  }
 
-    if (useSafeArea) {
-      body = SafeArea(child: body);
-    }
-
-    return Scaffold(
-      appBar: showAppBar ? _buildAppBar() : null,
-      backgroundColor: backgroundColor,
-      body: body,
-    );
+  /// 构建 SafeArea
+  Widget buildSafeArea({required Widget child}) {
+    return useSafeArea
+        ? SafeArea(
+            top: safeAreaTop,
+            bottom: safeAreaBottom,
+            child: child,
+          )
+        : child;
   }
 
   /// 构建 AppBar
-  PreferredSizeWidget? _buildAppBar() {
+  PreferredSizeWidget? buildAppBar() {
     return AppBar(
       title: Text(title),
       actions: actions,
       automaticallyImplyLeading: showBackButton,
+    );
+  }
+
+  /// 构建 Scaffold
+  Widget buildScaffold({required Widget body}) {
+    return Scaffold(
+      appBar: showAppBar ? buildAppBar() : null,
+      backgroundColor: backgroundColor,
+      body: body,
     );
   }
 

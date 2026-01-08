@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
-
 // ------------------------------
-// 导航工具类
+// 导航工具类 (Material 模式)
 // 提供页面跳转、返回等常用导航功能
 // ------------------------------
 class NavigatorUtil {
@@ -12,9 +11,13 @@ class NavigatorUtil {
   /// 私有构造函数
   NavigatorUtil._();
 
-  /// 全局导航键（Material 模式）
+  /// 全局导航键
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
+
+  /// 全局 ScaffoldMessenger 键，用于显示 SnackBar
+  static final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
+      GlobalKey<ScaffoldMessengerState>();
 
   /// 获取导航状态
   static NavigatorState? get navigator => navigatorKey.currentState;
@@ -51,7 +54,7 @@ class NavigatorUtil {
     }
   }
 
-  /// 带自定义动画的页面跳转（仅 Material 模式支持）
+  /// 带自定义动画的页面跳转
   ///
   /// [page] 目标页面
   /// [transition] 过渡动画构建器
@@ -163,12 +166,6 @@ class NavigatorUtil {
   // 4. 路由参数处理方法
   // ------------------------------
   /// 获取路由传递的参数
-  ///
-  /// 用于获取通过路由传递的参数
-  /// 如果参数不存在或类型不匹配，则返回默认值
-  ///
-  /// [defaultValue] 默认值，当参数不存在或类型不匹配时返回
-  /// 返回类型为泛型T，可以根据需要指定具体类型
   static T? getArguments<T>([T? defaultValue]) {
     final context = navigatorKey.currentContext;
     if (context == null) return defaultValue;

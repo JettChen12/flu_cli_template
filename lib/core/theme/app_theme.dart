@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 class AppTheme {
   /// 亮色主题（函数级注释）
   static ThemeData light() {
@@ -18,6 +19,7 @@ class AppTheme {
       scaffoldBackgroundColor: const Color(0xFFF8FAFC),
     );
   }
+
   /// 暗色主题（函数级注释）
   static ThemeData dark() {
     return ThemeData(
@@ -33,4 +35,3 @@ class AppTheme {
     );
   }
 }
-
